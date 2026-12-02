@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ action }} Announcement{% endblock %}
+{% block content %}
+<div class="form-box">
+    <h1>{{ action }} Announcement</h1>
+    <form method="POST">
+        <label>Title</label>
+        <input type="text" name="title" required value="{{ announcement.title if announcement else '' }}">
+        <label>Content</label>
+        <textarea name="content" rows="6" required>{{ announcement.content if announcement else '' }}</textarea>
+        <button type="submit">{{ action }}</button>
+    </form>
+</div>
+{% endblock %}

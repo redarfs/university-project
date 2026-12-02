@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="dashboard-header">
+    <h1>Admin Dashboard</h1>
+    <a href="{{ url_for('admin.add_announcement') }}" class="btn">+ Add Announcement</a>
+</div>
+<table>
+    <thead>
+        <tr><th>Title</th><th>Date</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+    {% for ann in announcements %}
+        <tr>
+            <td>{{ ann.title }}</td>
+            <td>{{ ann.created_at.strftime("%Y-%m-%d") }}</td>
+            <td>
+                <a href="{{ url_for('admin.edit_announcement', id=ann.id) }}" class="btn small">Edit</a>
+                <form method="POST" action="{{ url_for('admin.delete_announcement', id=ann.id) }}" style="display:inline">
+                    <button type="submit" class="btn small danger" onclick="return confirm('Delete this announcement?')">Delete</button>
+                </form>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
