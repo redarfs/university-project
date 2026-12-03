@@ -7,7 +7,7 @@
         <div class="card">
             <h3>{{ ann.title }}</h3>
             <p>{{ ann.content }}</p>
-            <small>{{ ann.created_at.strftime("%Y-%m-%d %H:%M") }}</small>
+            <small>Posted on {{ ann.created_at.strftime("%Y-%m-%d at %H:%M") }}</small>
         </div>
     {% endfor %}
 </div>

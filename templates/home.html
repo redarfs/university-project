@@ -1,17 +1,18 @@
 {% extends "base.html" %}
-{% block title %}Home — University Portal{% endblock %}
+{% block title %}Home — UMBB Portal{% endblock %}
 {% block content %}
 <section class="hero">
-    <h1>Welcome to Fictional University</h1>
-    <p>Excellence in education, research and innovation since 1990.</p>
+    <h1>Welcome to Université M'hamed Bougara</h1>
+    <p>Excellence in education, research and innovation since 1998.</p>
 </section>
+
 <h2>Recent Announcements</h2>
 <div class="cards">
     {% for ann in announcements %}
         <div class="card">
             <h3>{{ ann.title }}</h3>
             <p>{{ ann.content[:150] }}{% if ann.content|length > 150 %}…{% endif %}</p>
-            <small>{{ ann.created_at.strftime("%Y-%m-%d") }}</small>
+            <small>Posted on {{ ann.created_at.strftime("%Y-%m-%d") }}</small>
         </div>
     {% else %}
         <p>No announcements yet.</p>
